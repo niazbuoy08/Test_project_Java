@@ -1,0 +1,99 @@
+spring:
+  application:
+    name: career-coach-backend
+  
+  datasource:
+    url: jdbc:h2:mem:testdb
+    username: sa
+    password: password
+    driver-class-name: org.h2.Driver
+    
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: true
+    database-platform: org.hibernate.dialect.H2Dialect
+    properties:
+      hibernate:
+        format_sql: true
+  
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+        
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+      
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: ${MAIL_USERNAME:your-email@gmail.com}
+    password: ${MAIL_PASSWORD:your-app-password}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+
+logging:
+  level:
+    com.careercoach: INFO
+    org.springframework.security: DEBUG
+    org.hibernate.SQL: DEBUG
+    
+# Custom application properties
+app:
+  jwtSecret: careerCoachSecretKey2024!@#$%^&*()
+  jwtExpirationMs: 86400000 # 24 hours
+  
+  # File upload configuration
+  upload:
+    dir: ${user.home}/career-coach/uploads
+    cv-dir: ${app.upload.dir}/cvs
+    profile-pics-dir: ${app.upload.dir}/profile-pics
+    audio-dir: ${app.upload.dir}/audio
+    video-dir: ${app.upload.dir}/video
+    
+  # AI configuration
+  openai:
+    api-key: ${OPENAI_API_KEY:your-openai-api-key}
+    model: gpt-3.5-turbo
+    max-tokens: 2000
+    temperature: 0.7
+    
+  # Bangladesh specific configurations
+  bangladesh:
+    education-levels:
+      - "S.S.C (Secondary School Certificate)"
+      - "H.S.C (Higher Secondary Certificate)"
+      - "Bachelor's Degree"
+      - "Master's Degree"
+      - "PhD"
+    
+    job-domains:
+      - "Information Technology"
+      - "Banking & Finance"
+      - "Healthcare"
+      - "Education"
+      - "Manufacturing"
+      - "Telecommunications"
+      - "Government Services"
+      - "NGO & Development"
+      
+# CORS configuration
+cors:
+  allowed-origins: 
+    - http://localhost:3000
+    - http://localhost:3001
+  allowed-methods: GET,POST,PUT,DELETE,OPTIONS
+  allowed-headers: "*"
+  allow-credentials: true
